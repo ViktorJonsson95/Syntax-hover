@@ -1,0 +1,59 @@
+{
+  "name": "syntax-hover",
+  "displayName": "Syntax Hover",
+  "description": "Hover over JavaScript/TypeScript syntax like ..., ?., ?? and <T> to get a short explanation and a docs link.",
+  "version": "0.0.2",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Syntax Hover",
+      "properties": {
+        "syntaxHover.javascript": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain JavaScript syntax: `...`, `?.`, `??`, `=>`, `&&`, `===`, `async`/`await`, destructuring …"
+        },
+        "syntaxHover.typescript": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain TypeScript syntax: `<T>`, `?:`, `!`, `as`, `|`, `&`, `keyof`, `satisfies`, `interface` … (only in .ts/.tsx files)"
+        },
+        "syntaxHover.classes": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain classes and decorators (NestJS): `@Decorator`, `constructor`, `private readonly`, `implements`, `extends`, `static` …"
+        },
+        "syntaxHover.react": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain React/JSX syntax: `<>`, `{...props}`, `&&` rendering, `={ }`, `{{ }}`, `key` … (only in .jsx/.tsx files)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/findMatch.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
