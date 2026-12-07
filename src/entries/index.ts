@@ -1,6 +1,8 @@
 // Combines all categories into one list.
 
+import { cCategory } from "./c";
 import { classesCategory } from "./classes";
+import { cppCategory } from "./cpp";
 import { javascriptCategory } from "./javascript";
 import { reactCategory } from "./react";
 import { Category, SyntaxEntry } from "./types";
@@ -14,6 +16,8 @@ export const categories: Category[] = [
   classesCategory,
   reactCategory,
   javascriptCategory,
+  cppCategory,
+  cCategory,
 ];
 
 /**
@@ -23,6 +27,7 @@ export const categories: Category[] = [
 export function getActiveEntries(enabledCategoryIds: string[], languageId: string): SyntaxEntry[] {
   return categories
     .filter((category) => enabledCategoryIds.includes(category.id))
+    .filter((category) => category.languages.includes(languageId))
     .flatMap((category) => category.entries)
     .filter((entry) => !entry.languages || entry.languages.includes(languageId));
 }

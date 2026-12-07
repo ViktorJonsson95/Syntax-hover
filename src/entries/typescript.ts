@@ -4,6 +4,7 @@ import { Category, TS_DOCS, TS_LANGUAGES } from "./types";
 
 export const typescriptCategory: Category = {
   id: "typescript",
+  languages: TS_LANGUAGES,
   entries: [
     {
       pattern: /\?:/,

@@ -1,7 +1,7 @@
 {
   "name": "syntax-hover",
   "displayName": "Syntax Hover",
-  "description": "Hover over JavaScript/TypeScript syntax like ..., ?., ?? and <T> to get a short explanation and a docs link.",
+  "description": "Hover over JavaScript, TypeScript, C and C++ syntax like ..., ?., ??, <T>, -> and :: to get a short explanation and a docs link.",
   "version": "0.0.2",
   "publisher": "local",
   "engines": {
@@ -14,7 +14,9 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact",
     "onLanguage:javascript",
-    "onLanguage:javascriptreact"
+    "onLanguage:javascriptreact",
+    "onLanguage:c",
+    "onLanguage:cpp"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -40,6 +42,16 @@
           "type": "boolean",
           "default": true,
           "markdownDescription": "Explain React/JSX syntax: `<>`, `{...props}`, `&&` rendering, `={ }`, `{{ }}`, `key` … (only in .jsx/.tsx files)"
+        },
+        "syntaxHover.c": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain C syntax: `*` pointers, `&`, `->`, `#include`, `#define`, `struct`, `typedef`, `sizeof`, `%d` … (in C and C++ files)"
+        },
+        "syntaxHover.cpp": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain C++ syntax: `::`, `&` references, `template`, `<T>`, `auto`, lambdas `[]`, `virtual`, `override`, `<<` streams … (only in C++ files)"
         }
       }
     }

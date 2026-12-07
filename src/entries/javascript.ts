@@ -1,10 +1,11 @@
 // Plain JavaScript syntax. Used in both .js and .ts files,
 // since TypeScript is JavaScript plus types.
 
-import { Category, MDN } from "./types";
+import { Category, JS_LANGUAGES, MDN } from "./types";
 
 export const javascriptCategory: Category = {
   id: "javascript",
+  languages: JS_LANGUAGES,
   entries: [
     {
       pattern: /\.\.\./,

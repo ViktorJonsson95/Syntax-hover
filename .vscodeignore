@@ -4,3 +4,5 @@ out/test/**
 tsconfig.json
 **/*.map
 playground/**
+docs/**
+.gitignore

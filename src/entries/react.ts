@@ -4,6 +4,7 @@ import { Category, JSX_LANGUAGES, REACT_DOCS } from "./types";
 
 export const reactCategory: Category = {
   id: "react",
+  languages: JSX_LANGUAGES,
   entries: [
     {
       pattern: /<>|<\/>/,

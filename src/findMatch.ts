@@ -1,6 +1,7 @@
 // Pure matching logic, with no dependency on VS Code (easy to test on its own).
 
 import { Meaning, SyntaxEntry } from "./entries/types";
+import { C_STYLE_COMMENT } from "./languages";
 
 export interface SyntaxMatch {
   start: number; // index of the first character of the match on the line
@@ -24,10 +25,10 @@ export function findMatch(
   lineText: string,
   cursor: number,
   entries: SyntaxEntry[],
+  commentLine: RegExp = C_STYLE_COMMENT,
 ): SyntaxMatch | undefined {
   // Skip comment lines. Simple check: we only look at how the line starts.
-  const trimmed = lineText.trimStart();
-  if (trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) {
+  if (commentLine.test(lineText)) {
     return undefined;
   }
 

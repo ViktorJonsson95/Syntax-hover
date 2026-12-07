@@ -1,10 +1,11 @@
 // Classes and decorators, the building blocks of NestJS.
 // Some entries are plain JavaScript, some are TypeScript-only.
 
-import { Category, MDN, TS_DOCS, TS_LANGUAGES } from "./types";
+import { Category, JS_LANGUAGES, MDN, TS_DOCS, TS_LANGUAGES } from "./types";
 
 export const classesCategory: Category = {
   id: "classes",
+  languages: JS_LANGUAGES,
   entries: [
     {
       // `@Name` that is not part of a word (avoids matching emails).
