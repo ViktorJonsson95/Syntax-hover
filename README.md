@@ -8,16 +8,75 @@ If a symbol can mean several things (like `...`, which is either spread or rest)
 
 ## Install
 
+The extension is not on the VS Code Marketplace yet, so you build an install file (`.vsix`) yourself and install that.
+
+### 1. What you need
+
+- [VS Code](https://code.visualstudio.com/) 1.90 or newer
+- [Node.js](https://nodejs.org/) 20 or newer (check with `node --version`)
+- [Git](https://git-scm.com/)
+
+### 2. Get the code
+
+```bash
+git clone https://github.com/ViktorJonsson95/Syntax-hover.git
+cd Syntax-hover
+```
+
+### 3. Build the install file
+
 ```bash
 npm install
 npm run package
 ```
 
-Then in VS Code, open **Extensions → "…" → Install from VSIX…** and pick the generated `syntax-hover-x.x.x.vsix` file. Installing a newer `.vsix` replaces the old version.
+`npm install` downloads the build tools (only needed the first time). `npm run package` compiles the code and creates `syntax-hover-<version>.vsix` in the project folder. The extension has no runtime dependencies, so the `.vsix` is small and contains only the compiled code.
+
+### 4. Install it in VS Code
+
+Either in VS Code:
+
+1. Open the Extensions view (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on Mac).
+2. Click **"…"** (Views and More Actions) at the top of the view.
+3. Choose **Install from VSIX…** and pick the `.vsix` file.
+
+Or from a terminal in the project folder (replace the version number with the one in the file name):
+
+```bash
+code --install-extension syntax-hover-0.0.2.vsix
+```
+
+### 5. Check that it works
+
+Open a `.ts`, `.js`, `.c` or `.cpp` file and hover a symbol such as `?.`, `=>`, `->` or `#include`. The files in `playground/` have examples for every language. If nothing shows, run **Developer: Reload Window** from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+
+### Update
+
+Get the latest code and build again. Installing a newer `.vsix` replaces the old version.
+
+```bash
+git pull
+npm install
+npm run package
+```
+
+Then install the new `.vsix` as in step 4 and reload the window.
+
+### Uninstall
+
+Find **Syntax Hover** in the Extensions view and click **Uninstall**, or run:
+
+```bash
+code --uninstall-extension local.syntax-hover
+```
+
+### Try it without installing
+
+To test changes while developing, open the project folder in VS Code and press `F5` (`Fn+F5` on many laptops), or use **Run → Start Debugging**. A new window, **[Extension Development Host]**, opens with the extension loaded from the source. Other extensions are turned off in that window, so they don't get in the way.
 
 ## Settings
 
-Open Settings (`Cmd+,`) and search for **Syntax Hover**. Each category can be turned on or off, and changes apply immediately.
+Open Settings (`Ctrl+,` on Windows/Linux, `Cmd+,` on Mac) and search for **Syntax Hover**. Each category can be turned on or off, and changes apply immediately.
 
 | Setting | Covers | Used in |
 |---|---|---|
@@ -119,7 +178,7 @@ Pattern tips:
 | `npm test` | Compiles and runs the tests |
 | `npm run package` | Builds a `.vsix` file to install |
 
-To try changes without installing, open the project in VS Code and start **Run → Start Debugging** (or `Fn+F5` on a Mac). This opens a test window with the extension active.
+To try changes without installing, see [Try it without installing](#try-it-without-installing).
 
 ## Known limitations
 
