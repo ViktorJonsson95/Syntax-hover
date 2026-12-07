@@ -1,3 +1,8 @@
 node_modules
 out
 *.vsix
+
+# Compiled output outside out/ (e.g. from running tsc on a single file)
+src/**/*.js
+*.js.map
+playground/playground.js
