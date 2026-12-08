@@ -4,6 +4,10 @@
   "description": "Hover over JavaScript, TypeScript, C and C++ syntax like ..., ?., ??, <T>, -> and :: to get a short explanation and a docs link.",
   "version": "0.0.2",
   "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ViktorJonsson95/Syntax-hover.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },

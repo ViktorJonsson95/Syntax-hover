@@ -6,6 +6,8 @@ VS Code's built-in hover explains *names*, such as functions, variables and type
 
 If a symbol can mean several things (like `...`, which is either spread or rest), all meanings are shown.
 
+![Hovering `=>` in a TypeScript file shows what an arrow function is, an example and a link to the docs](images/hover-example.png)
+
 ## Install
 
 The extension is not on the VS Code Marketplace yet, so you build an install file (`.vsix`) yourself and install that.
