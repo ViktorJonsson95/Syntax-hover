@@ -26,6 +26,8 @@ export const languages: LanguageInfo[] = [
   { id: "typescriptreact", commentLine: C_STYLE_COMMENT, codeBlock: "typescript" },
   { id: "c", commentLine: C_STYLE_COMMENT, codeBlock: "c" },
   { id: "cpp", commentLine: C_STYLE_COMMENT, codeBlock: "cpp" },
+  { id: "java", commentLine: C_STYLE_COMMENT, codeBlock: "java" },
+  { id: "csharp", commentLine: C_STYLE_COMMENT, codeBlock: "csharp" },
 ];
 
 export function getLanguage(languageId: string): LanguageInfo | undefined {

@@ -54,6 +54,45 @@ They could get C versions (with C docs links) in `c.ts`:
 - Member pointers `.*` and `->*`
 - `operator<<` itself: `<<` right after `operator` gets no hover (only `operator` does)
 
+## Java (`src/entries/java.ts`)
+
+- Logical and comparison operators `&&`, `||`, `!`, `==`, `!=` (and that `==` compares references for objects, use `.equals()`)
+- `new`, `this`, `super`
+- `abstract`, `interface` / `default` methods, `enum`
+- Exceptions: `try`, `catch`, `finally`, `throw` (only `throws` and try-with-resources are explained)
+- Access modifiers `public` / `private` / `protected` / package-private
+- `synchronized`, `volatile`, `transient`, `native`, `strictfp`
+- `import static`, `package`
+- Anonymous classes `new Runnable() { ... }`
+- Inner / nested / `static` nested classes
+- Array syntax `int[]`, `new int[5]`, `{1, 2, 3}`
+- Casts `(int) x`, `(String) obj`
+- Labeled `break` / `continue`
+- `@interface` (declaring your own annotation) and `@FunctionalInterface`
+- Record patterns in switch / instanceof (`case Point(int x, int y) ->`)
+- `when` guards in switch patterns
+- Unicode escapes `A` and other escape sequences in strings
+- Char literals `'a'` vs strings `"a"`
+
+## C# (`src/entries/csharp.ts`)
+
+- Logical and comparison operators `&&`, `||`, `!` (logical not), `==`, `!=`
+- `new()` (target-typed new) and object/collection initializers `new User { Name = "Anna" }`
+- Collection expressions `[1, 2, 3]` and the spread `..` inside them
+- `with` expressions for records (`p with { X = 5 }`)
+- Tuples `(int x, int y)`, deconstruction `var (a, b) = ...`
+- Pattern keywords `and`, `or`, `not` on their own, property patterns `{ Age: > 18 }`, list patterns `[1, .., 3]`
+- `yield return`, `yield break`
+- `static`, `const`, `readonly`, `required`, `partial`, `internal`
+- `delegate`, `event`, `Func<>` / `Action<>`
+- `operator`, `implicit`, `explicit`
+- `checked`, `unchecked`, `unsafe`, `fixed`, `stackalloc`, `*` pointers
+- `lock`, `goto`, `#region` / `#if` and other preprocessor directives
+- `try` / `catch` / `finally` / `throw` and exception filters `catch (X e) when (...)`
+- Primary constructors `class Point(int x, int y)` (the parameter list itself)
+- `typeof`, `sizeof`
+- Escape sequences in normal strings (`\n`, `\t`)
+
 ## Known wrong hovers
 
 Places where a hover shows, but with the wrong meaning. All come from matching one
@@ -65,3 +104,15 @@ line of text at a time.
 - `static` in a C++ file always shows both meanings (C and class member), since one line can't tell if it's inside a class.
 - `<<` / `>>` is a stream only if the line mentions `cout`, `cin`, `cerr`, `clog`, `endl`, `os`, `is` or `…stream`, starts with `<<`, or is followed by a string. Otherwise it is shown as a bit shift.
 - Format specifiers (`%d`) are found by counting `"` on the line, so escaped quotes `\"` can confuse it.
+
+### Java
+
+- A switch arm with a `>` in its guard (`case Circle c when c.r() > 10 ->`) shows "Lambda" instead of "Switch arm".
+
+### C#
+
+- `=>` on a member whose name starts with a lowercase letter (not C# convention) shows "Switch expression arm" or "Lambda" instead of "Expression-bodied member".
+- A switch arm with a tuple pattern `(1, 2) =>`, or a lambda with a discard parameter `_ => ...`, may show the other meaning.
+- A ternary without a space before the `?` (`a? b : c`, `a?b:c`) gets no hover, since a `?` touching a name is treated as a possible nullable type.
+- `!` at the end of a word inside a string (`"Hello! there"`) shows "Null-forgiving".
+- LINQ keywords (`where`, `select` …) at the start of a line are always treated as a query, even outside one.

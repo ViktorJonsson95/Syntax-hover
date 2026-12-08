@@ -1,5 +1,6 @@
 // C syntax. Used in both .c and .cpp files, since C++ contains (almost) all of C.
 
+import { formatSpecifier } from "./patterns";
 import { C_LANGUAGES, Category, CPPREF_C } from "./types";
 
 // --- Building blocks for "is this a declaration?" patterns ---------------------
@@ -310,8 +311,8 @@ export const cCategory: Category = {
       ],
     },
     {
-      // `%d`, `%5.2f`, `%s` ... only inside a string (an odd number of `"` before it).
-      pattern: /(?<=^[^"]*"(?:[^"]*"[^"]*")*[^"]*)%[-+ #0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|h|ll|l|z|j|t|L)?[diouxXeEfFgGaAcspn%]/,
+      // `%d`, `%5.2f`, `%s` ... only inside a string.
+      pattern: formatSpecifier("diouxXeEfFgGaAcspn%"),
       meanings: [
         {
           title: "Format specifier `%d` / `%s` / `%f` …",

@@ -3,6 +3,8 @@
 import { cCategory } from "./c";
 import { classesCategory } from "./classes";
 import { cppCategory } from "./cpp";
+import { csharpCategory } from "./csharp";
+import { javaCategory } from "./java";
 import { javascriptCategory } from "./javascript";
 import { reactCategory } from "./react";
 import { Category, SyntaxEntry } from "./types";
@@ -18,6 +20,8 @@ export const categories: Category[] = [
   javascriptCategory,
   cppCategory,
   cCategory,
+  javaCategory,
+  csharpCategory,
 ];
 
 /**

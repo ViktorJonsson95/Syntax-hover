@@ -1,7 +1,7 @@
 {
   "name": "syntax-hover",
   "displayName": "Syntax Hover",
-  "description": "Hover over JavaScript, TypeScript, C and C++ syntax like ..., ?., ??, <T>, -> and :: to get a short explanation and a docs link.",
+  "description": "Hover over JavaScript, TypeScript, C, C++, Java and C# syntax like ..., ?., ??, <T>, -> and :: to get a short explanation and a docs link.",
   "version": "0.0.2",
   "publisher": "local",
   "repository": {
@@ -20,7 +20,9 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:c",
-    "onLanguage:cpp"
+    "onLanguage:cpp",
+    "onLanguage:java",
+    "onLanguage:csharp"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -56,6 +58,16 @@
           "type": "boolean",
           "default": true,
           "markdownDescription": "Explain C++ syntax: `::`, `&` references, `template`, `<T>`, `auto`, lambdas `[]`, `virtual`, `override`, `<<` streams … (only in C++ files)"
+        },
+        "syntaxHover.java": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain Java syntax: `@Override`, `->` lambdas, `::`, generics `<T>`, `? extends`, `extends`/`implements`, `record`, `var`, `try (…)` … (only in Java files)"
+        },
+        "syntaxHover.csharp": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Explain C# syntax: `?.`, `??`, `int?`, `!`, `=>`, `$\"{x}\"`, `{ get; set; }`, `[Attribute]`, `async`/`await`, LINQ … (only in C# files)"
         }
       }
     }

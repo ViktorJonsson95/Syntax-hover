@@ -1,6 +1,7 @@
 // C++-only syntax. Never shown in .c files. All C entries (c.ts) are used in .cpp too.
 
 import { DECLARED_TYPE, STREAM_WORDS } from "./c";
+import { angleBrackets, FOR_EACH_COLON } from "./patterns";
 import { Category, CPP_LANGUAGES, CPPREF_CPP } from "./types";
 
 // What can follow `&` / `&&` in a declaration: a name and `;` `=` `,` `)` `[` `(` `:`,
@@ -16,11 +17,13 @@ function referencePattern(symbol: string): RegExp {
   );
 }
 
-// Characters allowed between template angle brackets: `<std::string, int>`, `<void(int)>`.
-// `&`, `|` and `=` are left out so `a<b && c>d` is not mistaken for a template.
-const TEMPLATE_ARGUMENTS = String.raw`[\w:<>*(), ]*`;
-// `vector<` or `template <`, but not `#include <`.
-const BEFORE_TEMPLATE_OPEN = String.raw`(?<!#\s*include\s*)(?<=\b(?:template\s*|[A-Za-z_]\w*))`;
+// `vector<int>`, `std::map<std::string, int>`, `function<void(int)>`, `template <`,
+// but not `#include <vector>`.
+const TEMPLATE_BRACKETS = angleBrackets({
+  allowedInside: String.raw`\w:<>*(), `,
+  extraBeforeOpen: String.raw`template\s*`,
+  notBefore: String.raw`#\s*include\s*`,
+});
 
 // After `)` and optional `const` / `noexcept` at the end of a function head.
 const AFTER_FUNCTION_HEAD = String.raw`\)\s*(?:const\s*)?(?:noexcept\s*)?`;
@@ -66,21 +69,7 @@ export const cppCategory: Category = {
       ],
     },
     {
-      pattern: new RegExp(String.raw`${BEFORE_TEMPLATE_OPEN}<(?=${TEMPLATE_ARGUMENTS}>)`),
-      meanings: [
-        {
-          title: "Template arguments `< >`",
-          explanation:
-            "Fills in the types (or values) a template should use. `std::vector<int>` is a vector of ints. After `template`, the brackets list the template's own parameters instead.",
-          example: `std::vector<int> scores;\nstd::map<std::string, int> ages;\ntemplate <typename T> T biggest(T a, T b);`,
-          docsUrl: `${CPPREF_CPP}/language/templates`,
-        },
-      ],
-    },
-    {
-      pattern: new RegExp(
-        String.raw`(?<!#\s*include\s*${TEMPLATE_ARGUMENTS})(?<=\b(?:template\s*|[A-Za-z_]\w*)<${TEMPLATE_ARGUMENTS})>`,
-      ),
+      pattern: TEMPLATE_BRACKETS,
       meanings: [
         {
           title: "Template arguments `< >`",
@@ -314,8 +303,7 @@ export const cppCategory: Category = {
       ],
     },
     {
-      // `:` inside `for ( ... )` without `;`
-      pattern: /(?<=\bfor\s*\([^;]*[^:\s]\s*):(?!:)(?=[^;]*\))/,
+      pattern: FOR_EACH_COLON,
       meanings: [
         {
           title: "Range-based for `for (x : list)`",

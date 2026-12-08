@@ -1,6 +1,6 @@
 # Syntax Hover
 
-A VS Code extension that explains JavaScript, TypeScript, NestJS, React, C and C++ **syntax** when you hover over it.
+A VS Code extension that explains JavaScript, TypeScript, NestJS, React, C, C++, Java and C# **syntax** when you hover over it.
 
 VS Code's built-in hover explains *names*, such as functions, variables and types. It shows nothing for syntax like `...`, `?.`, `??`, `<T>`, `!`, `->` or `::`. This extension fills that gap. Hover a symbol and you get a short explanation, a small example and a link to the docs.
 
@@ -50,7 +50,7 @@ code --install-extension syntax-hover-0.0.2.vsix
 
 ### 5. Check that it works
 
-Open a `.ts`, `.js`, `.c` or `.cpp` file and hover a symbol such as `?.`, `=>`, `->` or `#include`. The files in `playground/` have examples for every language. If nothing shows, run **Developer: Reload Window** from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+Open a `.ts`, `.js`, `.c`, `.cpp`, `.java` or `.cs` file and hover a symbol such as `?.`, `=>`, `->` or `#include`. The files in `playground/` have examples for every language. If nothing shows, run **Developer: Reload Window** from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 
 ### Update
 
@@ -82,12 +82,14 @@ Open Settings (`Ctrl+,` on Windows/Linux, `Cmd+,` on Mac) and search for **Synta
 
 | Setting | Covers | Used in |
 |---|---|---|
-| `syntaxHover.javascript` | `...`, `?.`, `??`, `\|\|`, `&&`, `=>`, `===`, `${}`, `async`/`await`, destructuring … | all files |
+| `syntaxHover.javascript` | `...`, `?.`, `??`, `\|\|`, `&&`, `=>`, `===`, `${}`, `async`/`await`, destructuring … | `.js`, `.jsx`, `.ts`, `.tsx` |
 | `syntaxHover.typescript` | `<T>`, `?:`, `!`, `as`, `\|`, `&`, `T[]`, `keyof`, `satisfies`, `interface`, `enum` … | `.ts`, `.tsx` |
-| `syntaxHover.classes` | `@Decorator`, `constructor`, `private readonly`, `implements`, `extends`, `static` … | all files (some entries TS only) |
+| `syntaxHover.classes` | `@Decorator`, `constructor`, `private readonly`, `implements`, `extends`, `static` … | JS/TS files (some entries TS only) |
 | `syntaxHover.react` | `<>`, `{...props}`, `&&` / `? :` rendering, `={ }`, `{{ }}`, `key` | `.jsx`, `.tsx` |
 | `syntaxHover.c` | `*` pointers, `&`, `->`, `#include`, `#define`, `struct`, `typedef`, `sizeof`, `%d`, `\n` … | `.c`, `.cpp` |
 | `syntaxHover.cpp` | `::`, `&` / `&&` references, `template`, `<T>`, `auto`, lambdas, `virtual`, `override`, `<<` streams … | `.cpp` |
+| `syntaxHover.java` | `@Override`, `->` lambdas, `::`, generics `<T>`, `? extends`, `extends` / `implements`, `record`, `var`, `try (…)`, `%d` … | `.java` |
+| `syntaxHover.csharp` | `?.`, `??`, `int?`, `!`, `=>`, `$"{x}"`, `@"…"`, `{ get; set; }`, `[Attribute]`, `async` / `await`, LINQ, `^1` / `..` … | `.cs` |
 
 VS Code decides a file's language from its extension (`.c` → C, `.cpp` → C++). For files like `.h`, which can be either, you can change it in the status bar or with the `files.associations` setting.
 
@@ -108,7 +110,10 @@ src/
 │   ├── classes.ts
 │   ├── react.ts
 │   ├── c.ts
-│   └── cpp.ts
+│   ├── cpp.ts
+│   ├── java.ts
+│   ├── csharp.ts
+│   └── patterns.ts       Regex building blocks shared by several languages
 └── test/
     └── findMatch.test.ts
 playground/               One file per language to try the hovers in
@@ -161,7 +166,7 @@ The order of categories in `entries/index.ts` only decides which meaning is list
 
 1. Add it to `src/languages.ts` (VS Code language id, comment style, code block language).
 2. Add `"onLanguage:<id>"` to `activationEvents` in `package.json`. A test checks that the two lists match.
-3. Add a category file in `src/entries/` with `languages` set, and list it in `src/entries/index.ts`.
+3. Add a category file in `src/entries/` with `languages` set, and list it in `src/entries/index.ts`. Reuse helpers from `src/entries/patterns.ts` (generics brackets, format specifiers, for-each `:`) where they fit.
 4. Add a `syntaxHover.<category id>` setting in `package.json`. A test checks that every category has one.
 5. Add tests, a playground file, a row in the settings table above, and a section in `docs/missing-syntax.md`.
 

@@ -31,6 +31,8 @@ export const TS_LANGUAGES = ["typescript", "typescriptreact"] as const;
 export const JSX_LANGUAGES = ["javascriptreact", "typescriptreact"] as const;
 export const C_LANGUAGES = ["c", "cpp"] as const; // C syntax is valid C++ too
 export const CPP_LANGUAGES = ["cpp"] as const;
+export const JAVA_LANGUAGES = ["java"] as const;
+export const CSHARP_LANGUAGES = ["csharp"] as const;
 
 // Base URLs for docs links.
 export const MDN = "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference";
@@ -38,3 +40,6 @@ export const TS_DOCS = "https://www.typescriptlang.org/docs/handbook";
 export const REACT_DOCS = "https://react.dev";
 export const CPPREF_C = "https://en.cppreference.com/w/c";
 export const CPPREF_CPP = "https://en.cppreference.com/w/cpp";
+export const JAVA_TUTORIAL = "https://docs.oracle.com/javase/tutorial";
+export const JAVA_LANGUAGE = "https://docs.oracle.com/en/java/javase/21/language";
+export const CSHARP_DOCS = "https://learn.microsoft.com/en-us/dotnet/csharp";
